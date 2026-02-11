@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "введите кол-во элементов: ";
+    cin >> n;
+
+    int arr[50];
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int neww = 0;
+
+    for (int i = 0; i < n; i++) {
+        bool est = false;
+
+        for (int j = 0; j < neww; j++) {
+            if (arr[i] == arr[j]) {
+                est = true;
+                break;
+            }
+        }
+
+        if (!est) {
+            arr[neww] = arr[i];
+            neww++;
+        }
+    }
+
+    cout << "Новый массив: ";
+    for (int i = 0; i < neww; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
